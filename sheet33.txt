@@ -1,0 +1,10 @@
+flex-1 / z-1 (to get half of the flex)
+flex-wrap (for align items in div when flexing) + justify center
+w-11/12 mx-auto (for auto margin)
+
+
+classlist.add
+classlist.remove
+querryselectorall
+
+modal(popup)
