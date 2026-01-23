@@ -92,10 +92,3 @@ const displayLesson = lessons => {
 
 
 loadLesson();
-echo "# english-janala-website" >> README.md
-git init
-git add README.md
-git commit -m "first commit"
-git branch -M main
-git remote add origin https://github.com/nazmul6567/english-janala-website.git
-git push -u origin main
