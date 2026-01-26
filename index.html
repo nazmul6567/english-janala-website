@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -109,7 +109,7 @@
     </header>
 
     <section
-      class="hidden w-11/12 mb-32 mx-auto flex flex-col-reverse md:flex-row items-center gap-10"
+      class=" w-11/12 mb-32 mx-auto flex flex-col-reverse md:flex-row items-center gap-10"
     >
       <div class="flex-1 md:text-left text-center">
         <h2 class="text-4xl font-bold mb-5">
@@ -157,8 +157,12 @@
       ></div>
     </section>
 
+    <section id="spinner" class="flex items-center justify-center py-10 hidden">
+      <span class="loading loading-bars loading-xs"></span>
+    </section>
+
     <section
-      id="get-level-word"
+      id="word-container"
       class="bg-gray-100 p-5 my-10 w-11/12 mx-auto grid grid-cols-3 gap-5"
     >
       <div class="font-bangla col-span-full text-center space-y-7 my-10">
@@ -169,10 +173,11 @@
 
     <!-- Open the modal using ID.showModal() method -->
     <!-- <button class="btn" onclick="my_modal_5.showModal()">open modal</button> -->
-    <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
+    <dialog id="my_modal" class="modal modal-bottom sm:modal-middle">
       <div class="modal-box">
-        <h3 class="text-lg font-bold">Hello!</h3>
-        <p class="py-4">Press ESC key or click the button below to close</p>
+        <div id="details-container" class="space-y-5"></div>
+        
+
         <div class="modal-action">
           <form method="dialog">
             <!-- if there is a button in form, it will close the modal -->
