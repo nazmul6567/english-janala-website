@@ -1,17 +1,23 @@
-const createElement = (arr) => {
-    const htmlElements = arr.map((el) => `<span class="btn">${el}</span>`);
-    return htmlElements.join(" ");
+const createElement = arr => {
+  const htmlElements = arr.map(el => `<span class="btn">${el}</span>`);
+  return htmlElements.join(' ');
+};
+
+function pronounceWord(word) {
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = "en-EN"; // English
+  window.speechSynthesis.speak(utterance);
 }
-const manageSpinner = (status) => {
+
+const manageSpinner = status => {
   if (status == true) {
-    document.getElementById('spinner').classList.remove('hidden')
-    document.getElementById('word-container').classList.add('hidden')
+    document.getElementById('spinner').classList.remove('hidden');
+    document.getElementById('word-container').classList.add('hidden');
+  } else {
+    document.getElementById('word-container').classList.remove('hidden');
+    document.getElementById('spinner').classList.add('hidden');
   }
-  else {
-    document.getElementById('word-container').classList.remove('hidden')
-    document.getElementById('spinner').classList.add('hidden')
-    }
-}
+};
 
 const loadLesson = () => {
   const url = 'https://openapi.programming-hero.com/api/levels/all';
@@ -26,8 +32,8 @@ const removeActive = () => {
   lessonButtons.forEach(btn => btn.classList.remove('active'));
 };
 
-const loadLevelWord = (id) => {
-  manageSpinner(true)
+const loadLevelWord = id => {
+  manageSpinner(true);
   const url = `https://openapi.programming-hero.com/api/level/${id}`;
   fetch(url)
     .then(res => res.json())
@@ -40,14 +46,14 @@ const loadLevelWord = (id) => {
     });
 };
 
-const loadWordDetail = async (id) => {
+const loadWordDetail = async id => {
   const url = `https://openapi.programming-hero.com/api/word/${id}`;
   // console.log(url);
   const res = await fetch(url);
   const details = await res.json();
   displayWordDetail(details.data);
 };
-const displayWordDetail = (word) => {
+const displayWordDetail = word => {
   console.log(word);
   const modalBox = document.getElementById('details-container');
   modalBox.innerHTML = `
@@ -73,7 +79,7 @@ const displayWordDetail = (word) => {
   document.getElementById('my_modal').showModal();
 };
 
-const displayLevelWord = (words) => {
+const displayLevelWord = words => {
   //   1.get the container & empty too
   const levelContainer = document.getElementById('word-container');
   levelContainer.innerHTML = '';
@@ -112,7 +118,7 @@ const displayLevelWord = (words) => {
                     <button onclick="loadWordDetail(${word.id})" class="bg-[#1A91FF10] hover:bg-[#1A91FF80] p-1">
                         <i class="fa-solid fa-circle-info"></i>
                     </button>
-                    <button class="bg-[#1A91FF10] hover:bg-[#1A91FF80] p-1">
+                    <button onclick="pronounceWord('${word.word}')" class="bg-[#1A91FF10] hover:bg-[#1A91FF80] p-1">
                         <i class="fa-solid fa-volume-high"></i>
                     </button>
                     </div>
@@ -144,3 +150,21 @@ const displayLesson = lessons => {
 };
 
 loadLesson();
+
+document.getElementById('btn-search').addEventListener('click', () => {
+  removeActive()
+  const input = document.getElementById('input-search')
+  const searchValue = input.value.trim().toLowerCase();
+  console.log(searchValue);
+
+  fetch("https://openapi.programming-hero.com/api/words/all")
+    .then(res => res.json())
+    .then(data => {
+      const allWord = data.data;
+      // console.log(allWord);
+
+      const filterWords = allWord.filter((word) => word.word.toLowerCase().includes(searchValue))
+      // console.log(filterWords);
+      displayLevelWord(filterWords);
+    });
+});
