@@ -8,3 +8,10 @@ classlist.remove
 querryselectorall
 
 modal(popup)
+
+
+forEach = kono kichu return korena, কাজ করে Shudu(undefined return kore)
+map = array return kore, jokhon kono array modify kore return korte chai. tkhon use korbo
+
+filter = filter kore array return kore, khuje ber kore der abr bad o dey
+find = 1ta data khuje ber kore(1st one matched)
